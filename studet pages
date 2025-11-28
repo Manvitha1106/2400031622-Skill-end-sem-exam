@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paginate Student Records</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #students { margin-bottom: 20px; }
+        button { padding: 6px 12px; margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Student Records (Pagination Demo)</h2>
+
+    <div id="students"></div>
+
+    <button onclick="previousPage()">Previous</button>
+    <button onclick="nextPage()">Next</button>
+
+    <script>
+        // Sample data (20 students)
+        const students = [
+            "Student 1","Student 2","Student 3","Student 4","Student 5",
+            "Student 6","Student 7","Student 8","Student 9","Student 10",
+            "Student 11","Student 12","Student 13","Student 14","Student 15",
+            "Student 16","Student 17","Student 18","Student 19","Student 20"
+        ];
+
+        let currentPage = 1;
+        const pageSize = 10;
+
+        function displayStudents(page) {
+            const start = (page - 1) * pageSize;
+            const end = start + pageSize;
+
+            const list = students.slice(start, end);
+
+            let output = "<ul>";
+            list.forEach(student => {
+                output += `<li>${student}</li>`;
+            });
+            output += "</ul>";
+
+            document.getElementById("students").innerHTML = output;
+        }
+
+        function nextPage() {
+            if (currentPage * pageSize < students.length) {
+                currentPage++;
+                displayStudents(currentPage);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayStudents(currentPage);
+            }
+        }
+
+        // Show first page on load
+        displayStudents(currentPage);
+    </script>
+
+</body>
+</html>
